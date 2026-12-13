@@ -1,0 +1,64 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}Employees{% endblock %}
+
+{% block content %}
+<div class="stats">
+    <div class="card stat">
+        <span class="stat-label">Total Employees</span>
+        <span class="stat-value">{{ total_employees }}</span>
+    </div>
+    <div class="card stat">
+        <span class="stat-label">Departments</span>
+        <span class="stat-value">{{ departments }}</span>
+    </div>
+</div>
+
+<div class="toolbar">
+    <form method="get" class="search-form">
+        <input type="text" name="search" value="{{ search }}" placeholder="Search by name or ID">
+        <button type="submit" class="btn btn-outline">Search</button>
+    </form>
+    <a href="{% url 'add_employee' %}" class="btn btn-primary">+ Add Employee</a>
+</div>
+
+<div class="card table-card">
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Salary</th>
+                    <th class="right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for employee in employees %}
+                <tr>
+                    <td>{{ employee.employee_id }}</td>
+                    <td>{{ employee.name }}</td>
+                    <td>{{ employee.email }}</td>
+                    <td>{{ employee.department }}</td>
+                    <td>₹{{ employee.salary }}</td>
+                    <td class="right actions">
+                        <a href="{% url 'edit_employee' employee.id %}" class="btn btn-small btn-edit">Edit</a>
+                        <form method="post" action="{% url 'delete_employee' employee.id %}"
+                              onsubmit="return confirm('Delete this employee?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-small btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty">No employees found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

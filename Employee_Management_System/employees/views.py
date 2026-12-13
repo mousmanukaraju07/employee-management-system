@@ -105,11 +105,8 @@ def add_employee(request):
 
         form = EmployeeForm()
 
-    return render(
-        request,
-        'employees/add.html',
-        {'form': form}
-    )
+
+    return render(request, 'employees/add.html', {'form': form})
 
 
 # EDIT EMPLOYEE
